@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>핑퐁 없는 민원 원탁</title>
+<title>한자리 민원</title>
 <meta name="claude:search" content="복합 기업민원을 부서별 AI 에이전트가 원탁에 둘러앉아 각자 할 수 있는 일과 필요한 것을 진술하고 조정 에이전트가 주관 부서와 동시 처리 일정, 단일 회신문을 합의하는 프로토타입입니다. 반복되는 민원을 묶어 규제특례 건의서 초안을 만드는 규제 레이더 화면도 있습니다. 흰 바탕에 검정과 빨강의 원탁 그림과 일정 막대가 있는 행정 도구입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -104,7 +104,7 @@ ul.ck.ok li::before{background:var(--red);border-color:var(--red)}
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>핑퐁 없는 민원 원탁</b><span>국가시범도시 기업민원 AI · 프로토타입</span></div>
+  <div class="brand"><b>한자리 민원</b><span>부서가 한자리에 모이는 기업민원 AI · 프로토타입</span></div>
   <div class="tabs" role="tablist" aria-label="화면 선택">
     <button id="tab-a" role="tab" aria-selected="true">민원 원탁회의</button>
     <button id="tab-b" role="tab" aria-selected="false">규제 레이더</button>
@@ -118,10 +118,10 @@ ul.ck.ok li::before{background:var(--red);border-color:var(--red)}
       <h1>부서끼리 미루기 전에, AI 에이전트가 먼저 회의합니다</h1>
       <p class="lead">여러 부서가 얽힌 기업민원을 넣으면 관련 부서마다 AI 에이전트가 자리에 앉아 할 수 있는 일과 다른 부서에 필요한 것을 말합니다. 조정 에이전트가 주관 부서, 동시 처리 일정, 하나로 묶은 회신문을 합의안으로 냅니다.</p>
       <label class="f" for="q">기업 애로사항</label>
-      <textarea id="q" placeholder="예) 배송로봇을 공원 산책로에서 운행하려는데 어디에 물어야 할지…"></textarea>
+      <textarea id="q" placeholder="겪고 있는 애로를 평소 말투로 적어 주세요. 예) 가게 앞 보도에 테라스를 두고 싶은데…"></textarea>
       <div class="chips" id="chips" aria-label="예시 민원"></div>
       <div class="row"><button class="btn" id="go">원탁회의 열기</button><span class="note" id="cnt">0자</span></div>
-      <p class="note">예시는 가상의 기업 사례입니다. 개인정보는 적지 마세요.</p>
+      <p class="note">예시는 가상의 기업 사례입니다. 예시를 고르지 않고 직접 써도 됩니다. 개인정보는 적지 마세요.</p>
     </section>
     <section class="fig" aria-label="원탁 그림"><svg id="tbl" role="img" aria-label="부서 에이전트 원탁"></svg><div class="status" id="status"></div></section>
   </div>
@@ -147,23 +147,34 @@ ul.ck.ok li::before{background:var(--red);border-color:var(--red)}
 
 <script>
 {
-const DEPTS={
- "기업지원과":"기업 애로 총괄, 기업민원해결센터, 자금·판로·인증 지원사업",
- "건축과":"건축허가·신고, 증축, 사용승인",
- "도시계획과":"용도지역, 개발행위허가, 지구단위계획",
- "식품안전과":"식품 제조·판매 영업 등록·신고, 위생 점검",
- "환경정책과":"대기·수질 배출시설 인허가",
- "교통정책과":"공영주차장 관리, 교통영향",
- "도로과":"도로·보도 점용허가",
- "공원관리과":"공원 시설 사용·점용, 산책로 관리",
- "스마트도시과":"국가시범도시 실증 지원, 규제특례 연계, 도시데이터",
- "세정과":"지방세 감면",
- "일자리정책과":"고용 지원, 인력 매칭",
- "중소벤처기업청":"[외부] 중소기업 지원사업, 수출바우처",
- "KOTRA":"[외부] 해외 바이어·수출 상담",
- "중소벤처기업진흥공단":"[외부] 정책자금 융자",
- "로봇산업진흥원":"[외부] 실외이동로봇 운행안전인증"
+const DI={
+ "기업지원과":{t:"기업 지원사업",d:"기업 애로 총괄, 기업민원해결센터, 자금·판로·인증 지원사업",kw:["지원사업","보조금","판로","인증 비용","애로","창업 지원","컨설팅","지원도","지원이"],can:"시 기업 지원사업과 보조금 가운데 신청할 수 있는 것을 찾아 안내합니다.",need:"사업자등록증과 최근 매출 규모.",doc:"사업자등록증",q:"업력과 상시 근로자 수",days:5,p:9},
+ "투자유치과":{t:"기업 이전·입지",d:"기업 유치, 이전 기업 인센티브, 산업단지 입지 상담",kw:["본사 이전","공장 이전","이전 기업","옮기","입지","산업단지","분양","본사를"],can:"이전 기업 인센티브 대상인지와 입지 요건을 검토합니다.",need:"이전 계획과 투자 규모.",doc:"이전 계획서",q:"이전 시기와 투자 금액",days:7,p:6},
+ "건축과":{t:"건축 인허가",d:"건축허가·신고, 증축, 용도변경, 가설건축물",kw:["건축","증축","신축","창고","용도변경","용도 변경","가설건축물","컨테이너","기숙사","건물","상가","인테리어","옥상"],can:"건축허가·신고 대상인지 판단하고 보완 사항을 한 번에 정리합니다.",need:"배치도와 건물 용도·면적.",doc:"배치도·평면도",q:"건물 면적과 지금 용도",days:10,p:2},
+ "도시계획과":{t:"용도지역·개발행위",d:"용도지역, 개발행위허가, 지구단위계획",kw:["용도지역","개발행위","도시계획","지구단위","토지","농지"],can:"부지의 용도지역을 확인하고 개발행위허가가 필요한지 검토합니다.",need:"토지 지번과 토지이용계획확인서.",doc:"토지이용계획확인서",q:"부지 지번",days:7,p:3},
+ "식품안전과":{t:"식품 영업 신고",d:"식품 제조·판매 영업 등록·신고, 위생 점검",kw:["식품","영업신고","영업 신고","위생","카페","음식","푸드트럭","소스","제조가공","식당"],can:"영업 종류와 시설 기준에 맞는 신고·변경 절차를 안내합니다.",need:"영업장 평면도와 판매 품목.",doc:"영업신고증 사본",q:"판매하거나 만들 품목",days:7,p:2},
+ "환경정책과":{t:"환경 배출시설",d:"대기·수질 배출시설 인허가, 악취·소음",kw:["배출","대기오염","대기 배출","폐수","폐기물","악취","소음","도장","하수","배수"],can:"배출시설 신고 대상인지 판단하고 저감 설비 기준을 안내합니다.",need:"설비 사양과 사용 원료.",doc:"설비 사양서",q:"설비 용량과 사용 원료",days:10,p:2},
+ "교통정책과":{t:"주차·교통",d:"공영주차장 관리, 교통영향, 대중교통",kw:["주차","교통","버스","정류장","충전기","충전 스테이션","충전소"],can:"공영주차장을 쓸 수 있는지와 교통 영향을 검토합니다.",need:"설치 위치도와 필요한 면수.",doc:"설치 위치도",q:"필요한 주차면 수",days:8,p:4},
+ "도로과":{t:"도로·보도 점용",d:"도로·보도 점용허가, 굴착 허가",kw:["도로","보도","인도에","인도 ","점용","굴착","테라스"],can:"도로·보도 점용허가와 굴착 허가가 필요한지 검토합니다.",need:"점용 위치, 면적, 기간.",doc:"점용 위치도",q:"점용 면적과 기간",days:10,p:3},
+ "공원관리과":{t:"공원 사용",d:"공원 시설 사용·점용, 산책로 관리",kw:["공원","산책로","녹지","광장"],can:"공원 사용 허가 조건(구간·시간대)을 검토합니다.",need:"사용 구간, 기간, 안전 계획.",doc:"공원 사용 계획서",q:"사용 기간과 시간대",days:7,p:4},
+ "회계과":{t:"공유재산 사용",d:"시 소유 토지·건물(공유재산) 사용허가·대부",kw:["공공 부지","공공부지","시유지","공유재산","유휴부지","공공 건물"],can:"쓸 수 있는 공유재산을 찾고 사용허가 절차를 안내합니다.",need:"필요한 면적과 사용 기간.",doc:"공유재산 사용허가 신청서",q:"필요한 부지 면적",days:10,p:4},
+ "스마트도시과":{t:"시범도시 실증",d:"국가시범도시 실증 지원, 규제특례 연계, 도시데이터",kw:["실증","자율주행","로봇","드론","스마트시티","스마트도시","데이터","규제특례","샌드박스","시범도시","5-1"],can:"실증 구역과 일정을 조율하고 관계 부서 합동 검토를 소집합니다.",need:"실증 계획서와 안전 대책.",doc:"실증 계획서",q:"실증 희망 기간과 구역",days:5,p:1},
+ "농업정책과":{t:"농업·스마트팜",d:"농지 이용, 스마트팜, 청년 농업인 지원",kw:["스마트팜","농지","농업","농업인","귀농","작물","농장"],can:"농지를 이 용도로 쓸 수 있는지와 농업인 지원사업을 안내합니다.",need:"농지 지번과 재배 계획.",doc:"영농 계획서",q:"재배 작물과 규모",days:7,p:3},
+ "문화관광과":{t:"축제·관광",d:"지역 축제, 관광 행사, 공연",kw:["축제","관광","공연","행사","팝업"],can:"축제 참가 조건과 부스 운영 일정을 안내합니다.",need:"부스 운영 계획.",doc:"행사 참가 신청서",q:"참가하려는 행사와 날짜",days:5,p:5},
+ "에너지정책과":{t:"에너지 설비",d:"태양광·전기차 충전 등 에너지 설비 지원",kw:["태양광","에너지","전기차","수소","급속충전"],can:"에너지 설비 설치 기준과 지원사업을 안내합니다.",need:"설비 용량과 설치 위치.",doc:"설비 계획서",q:"설비 용량",days:7,p:4},
+ "도시디자인과":{t:"옥외광고물",d:"간판·전광판 등 옥외광고물 허가·신고",kw:["간판","전광판","옥외광고","현수막","광고물","광고판"],can:"옥외광고물 허가·신고 대상인지와 설치 기준(크기·조명)을 검토합니다.",need:"광고물 크기, 설치 위치, 조명 방식.",doc:"광고물 표시 계획서",q:"광고물 크기와 설치 높이",days:7,p:1.5},
+ "동물보호과":{t:"동물 관련 영업",d:"동물미용·위탁관리 등 동물 관련 영업 등록",kw:["반려동물","동물","애견","펫"],can:"동물 관련 영업 등록 요건과 시설 기준을 안내합니다.",need:"영업장 평면도와 시설 목록.",doc:"영업장 평면도",q:"영업 형태(미용·위탁 등)",days:7,p:2},
+ "세정과":{t:"지방세 감면",d:"지방세 감면·신고",kw:["세금","지방세","취득세","재산세","감면"],can:"지방세 감면 요건에 해당하는지 검토합니다.",need:"취득 계약서와 사업 이전 증빙.",doc:"부동산 취득 계약서",q:"취득 일자와 취득가액",days:7,p:3},
+ "일자리정책과":{t:"고용 지원",d:"채용 인건비 지원, 인력 매칭",kw:["채용","고용 지원","고용하","고용을","고용할","인력","인건비","직원","정규직","구인","사람을 못"],can:"채용 인건비 지원사업과 인력 매칭 프로그램을 안내합니다.",need:"채용 예정 인원과 직무.",doc:"채용 계획",q:"채용 인원과 직무",days:5,p:6},
+ "중소벤처기업청":{x:1,t:"중소기업 지원사업",d:"정부 중소기업 지원사업, 수출바우처",kw:["바우처","중소기업 지원"],can:"정부 중소기업 지원사업과 수출바우처를 안내합니다.",need:"기업 규모 확인 자료.",doc:"중소기업 확인서",q:"기업 규모(매출·인원)",days:7,p:8},
+ "KOTRA":{x:1,t:"수출 지원",d:"해외 바이어·수출 상담",kw:["수출","바이어","해외"],can:"해외 바이어 정보와 현지 수입 규정을 안내합니다.",need:"수출 품목과 대상 국가.",doc:"제품 소개서",q:"수출 대상 국가와 품목",days:7,p:8},
+ "중소벤처기업진흥공단":{x:1,t:"정책자금",d:"정책자금 융자",kw:["정책자금","융자","시설자금","대출","설비 투자","자금"],can:"정책자금 융자 요건과 신청 시기를 안내합니다.",need:"최근 재무제표.",doc:"최근 재무제표",q:"필요한 자금 규모",days:7,p:8},
+ "로봇산업진흥원":{x:1,t:"로봇 운행 인증",d:"실외이동로봇 운행안전인증",kw:["로봇"],can:"실외이동로봇 운행안전인증 절차를 안내합니다.",need:"로봇 사양서와 시험 일정.",doc:"로봇 사양서",q:"로봇 무게와 최고 속도",days:20,p:7},
+ "지방항공청":{x:1,t:"드론 비행 승인",d:"드론 비행 승인, 비행 제한 구역",kw:["드론"],can:"드론 비행 승인 절차와 비행 제한 구역인지를 안내합니다.",need:"기체 정보와 비행 경로.",doc:"비행 계획서",q:"기체 무게와 비행 고도",days:10,p:7},
+ "고용노동지청":{x:1,t:"외국인 고용허가",d:"외국인 고용허가, 노무",kw:["외국인 근로자","외국인 노동자","외국인 직원","고용허가"],can:"외국인 고용허가 절차와 신청 요건을 안내합니다.",need:"내국인 구인 노력 증빙.",doc:"구인 신청 내역",q:"필요한 외국인 근로자 수",days:14,p:7},
+ "한국전력":{x:1,t:"전력 인입",d:"전력 인입·계통 연계",kw:["전력 인입","한전","전기 공사","전력"],can:"전력 인입이 가능한 용량과 공사 일정을 안내합니다.",need:"필요한 전력 용량.",doc:"전기 설비 계획",q:"필요한 전력 용량",days:14,p:7}
 };
+const DEPTS=Object.fromEntries(Object.entries(DI).map(([k,v])=>[k,(v.x?"[외부] ":"")+v.d]));
 const DN=Object.keys(DEPTS);
 const S=[
 {label:"배송로봇 실증",text:"5-1생활권에서 자율주행 배송로봇 실증을 준비하는 스타트업입니다. 보도와 공원 산책로에서 로봇을 운행하려면 어떤 허가가 필요한지, 충전 스테이션을 공영주차장 한쪽에 둘 수 있는지 문의드립니다. 세 군데에 전화했는데 서로 다른 부서로 가보라고 합니다. 다음 달에 시범운행을 하고 싶습니다.",
@@ -230,7 +241,7 @@ function draw(){
   h+=`<line x1="${cx+ca*R}" y1="${cy+sa*R}" x2="${cx+ca*(R+r*.3)}" y2="${cy+sa*(R+r*.3)}" stroke="${isLead?"var(--red)":"var(--ink)"}" stroke-width="${on||isLead?3:1}"/>`;
   h+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${isLead?"var(--red)":"var(--ink)"}" stroke-width="2" ${no?'stroke-dasharray="5 4" opacity=".5"':""}/>`;
   if(!d)return;
-  const top=sa<-.9,side=!nar&&(Math.abs(ca)>.55||top),dir=top?1:(ca>0?1:-1),anc=side?(dir>0?"start":"end"):"middle",tx=side?x+dir*(r+8):x,ty=side?y+5:y+r+18;
+  const top=Math.abs(sa)>.9,side=!nar&&(Math.abs(ca)>.55||top),dir=top?1:(ca>0?1:-1),anc=side?(dir>0?"start":"end"):"middle",tx=side?x+dir*(r+8):x,ty=side?y+5:y+r+18;
   const nm=nar&&d.length>7?d.slice(0,6)+"…":d;
   h+=`<text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="14" font-weight="800" fill="${isLead?"var(--red)":"var(--ink)"}" ${no?'opacity=".6"':""}>${esc(nm)}</text>`;
   if(t)h+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="800" fill="${isLead||on?"#fff":"var(--ink)"}" style="stroke:none">${isLead?"주관":no?"제외":t.stance==="주관 가능"?"후보":"협조"}</text>`;
@@ -280,46 +291,45 @@ JSON만 출력:
 진술: ${JSON.stringify(m.seats.map((d,i)=>({dept:d,...m.talk[i]})))}
 형식: {"lead":"주관 부서명(진술 부서 중)","leadReason":"한 문장","plan":[{"dept":"","action":"15자 이내","start":0,"days":1}],"resolved":["정리된 쟁점 2~3개"],"questions":["기업에 한 번만 물어볼 것 2~3개"],"reply":"기업에 보낼 단일 회신문(공문 어투, 주관 부서, 부서별 검토 결과, 한 번에 준비할 서류, 500자 내외, 연락처는 ○○○)"}`;
 
-const KW={
- "스마트도시과":["실증","자율주행","로봇","드론","스마트","데이터","규제특례","샌드박스","시범도시","5-1"],
- "로봇산업진흥원":["로봇"],
- "건축과":["건축","증축","신축","창고","사용승인","건물","가설"],
- "도시계획과":["용도지역","개발행위","도시계획","지구단위","부지"],
- "식품안전과":["식품","영업신고","영업 신고","위생","제조가공","소스","음식"],
- "환경정책과":["배출","대기","폐수","폐기물","환경","악취","소음"],
- "교통정책과":["주차","교통","충전","버스","정류장"],
- "도로과":["도로","보도","점용","인도","간판"],
- "공원관리과":["공원","산책로","녹지","광장"],
- "세정과":["세금","지방세","취득세","재산세","감면"],
- "일자리정책과":["채용","고용","인력","인건비","직원"],
- "중소벤처기업청":["바우처","중소기업 지원","지원사업"],
- "KOTRA":["수출","바이어","해외"],
- "중소벤처기업진흥공단":["정책자금","융자","시설자금","대출","자금"],
- "기업지원과":["지원","애로","판로","인증 비용","창업"]
-};
+const EXTRA=[
+ {label:"카페 테라스·채용",text:"조치원읍에서 카페를 운영합니다. 가게 앞 보도에 테라스 테이블을 두고 싶은데 허가가 되는지, 영업신고도 바꿔야 하는지 궁금합니다. 아르바이트 대신 정규직을 뽑으면 인건비 지원도 받을 수 있나요?"},
+ {label:"드론 배송 실증",text:"5-1생활권 아파트 단지에 드론으로 소형 택배를 배송하는 실증을 하고 싶습니다. 비행 승인은 어디서 받는지, 공원 위를 지나가도 되는지, 이착륙장을 둘 공공 부지가 있는지 알고 싶습니다."},
+ {label:"공장 도장 설비",text:"전동면 공장에 도장 설비를 새로 들이려고 합니다. 대기 배출시설 신고가 필요한지, 주변 주민 악취 민원이 걱정되는데 미리 할 수 있는 게 있는지, 설비 투자에 쓸 정책자금도 알아보고 싶습니다."},
+ {label:"컨테이너 스마트팜",text:"청년 창업으로 컨테이너형 스마트팜을 하려고 합니다. 농지에 컨테이너를 놓아도 되는지, 가설건축물 신고가 필요한지, 청년 농업인 지원사업이 있는지 궁금합니다."},
+ {label:"외국인 근로자 기숙사",text:"제조 공장인데 사람을 못 구해서 외국인 근로자를 고용하려고 합니다. 고용허가 절차가 궁금하고, 공장 옆 창고를 기숙사로 용도변경할 수 있는지도 문의합니다."},
+ {label:"축제 푸드트럭",text:"지역 축제 기간에 호수공원에서 푸드트럭과 팝업 부스를 열고 싶습니다. 공원 사용 허가와 식품 영업 신고는 어떻게 해야 하나요?"},
+ {label:"전기차 급속충전기",text:"전기차 충전 사업을 하는 회사입니다. 공영주차장에 급속충전기를 설치하려는데 전력 인입 공사 때문에 도로 굴착 허가도 필요한지 궁금합니다."},
+ {label:"본사 이전·취득세",text:"본사를 세종으로 옮기면서 사무실 건물을 샀습니다. 취득세 감면이 되는지, 이전 기업 보조금도 있는지 알고 싶습니다."}
+];
 function ruleCase(text){
- const sc=DN.map(d=>[d,(KW[d]||[]).reduce((n,k)=>n+(text.includes(k)?1:0),0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ const T=text.replace(/\s+/g," ");
+ const sc=DN.map(d=>[d,DI[d].kw.reduce((n,k)=>n+(T.includes(k)?1:0),0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||DI[a[0]].p-DI[b[0]].p);
  let seats=sc.slice(0,5).map(x=>x[0]);
- if(!seats.includes("기업지원과")&&seats.length<5)seats.push("기업지원과");
- if(seats.length<2)seats.push("스마트도시과");
- seats=[...new Set(seats)];
- const lead=seats.find(d=>!/\[외부\]/.test(DEPTS[d]))||seats[0];
- const duty=d=>DEPTS[d].replace("[외부] ","").split(",")[0].trim();
- const talk=seats.map((d,i)=>{const nx=seats[(i+1)%seats.length];return{dept:d,stance:d===lead?"주관 가능":"협조",
-  can:`${duty(d)} 관점에서 민원 내용을 검토하고 처리 가능 범위를 안내합니다.`,
-  need:d===lead?"관계 부서·기관의 검토 의견과 기업의 기본 자료.":`${nx}의 검토 의견 공유.`,
-  basis:`${DEPTS[d].replace("[외부] ","")} 업무`}});
- const plan=[{dept:lead,action:"접수 내용 확인, 합동 검토 소집",start:0,days:3}];
- seats.filter(d=>d!==lead).forEach((d,i)=>plan.push({dept:d,action:`${duty(d)} 검토`,start:2,days:6+((d.length+i)%3)*2}));
+ const unknown=!seats.length;
+ if(unknown)seats=["기업지원과"];
+ const inner=sc.filter(x=>!DI[x[0]].x);
+ const lead=unknown?"기업지원과":(inner.length?inner.sort((a,b)=>b[1]-a[1]||DI[a[0]].p-DI[b[0]].p)[0][0]:seats[0]);
+ seats=[lead,...seats.filter(d=>d!==lead)];
+ const topics=seats.map(d=>DI[d].t);
+ const talk=seats.map(d=>({dept:d,stance:d===lead?"주관 가능":"협조",can:DI[d].can,need:DI[d].need,basis:DI[d].d+" 업무"}));
+ const plan=[{dept:lead,action:unknown?"1차 상담, 관련 부서 확인":"접수 확인, 합동 검토 소집",start:0,days:3}];
+ if(!unknown)seats.forEach(d=>{if(d!==lead)plan.push({dept:d,action:DI[d].t+" 검토",start:DI[d].x?0:2,days:DI[d].days})});
+ const leadOwn={dept:lead,action:DI[lead].t+" 검토",start:2,days:DI[lead].days};
+ if(!unknown)plan.push(leadOwn);
  const end=Math.max(...plan.map(p=>p.start+p.days));
  plan.push({dept:lead,action:"단일 회신",start:end,days:2});
- const head=text.replace(/\s+/g," ").trim();
- return{title:(head.length>26?head.slice(0,26)+"…":head),issue:`${seats.length}개 부서·기관이 관련된 민원이라 차례로 문의하면 처리가 길어집니다.`,talk,lead,
-  leadReason:`${duty(lead)} 업무가 민원의 중심이라 주관 부서로 정했습니다.`,plan,
-  resolved:["관련 부서 검토를 같은 날 시작하도록 정리","기업에 요청할 서류를 한 목록으로 통합"],
-  questions:["사업장 위치와 사업자 유형","희망 처리 시기"],
-  reply:`안녕하십니까. 문의하신 민원에 대해 관계 부서 합동 검토 일정을 안내드립니다.\n\n1. 주관 부서: ${lead}가 처리 전 과정을 총괄합니다. 앞으로 문의는 주관 부서 한 곳으로 해주시면 됩니다.\n\n2. 검토 부서: ${seats.filter(d=>d!==lead).join(", ")}에서 각 소관 사항을 같은 날부터 검토합니다.\n\n3. 처리 예정: 접수 후 약 ${end+2}일 안에 검토 결과를 한 번에 회신드리겠습니다.\n\n담당: ${lead} ○○○(044-○○○-○○○○)`,
-  rule:true};
+ const docs=[...new Set(seats.map(d=>DI[d].doc))].slice(0,6);
+ const qs=seats.map(d=>DI[d].q).slice(0,3);
+ const ext=seats.filter(d=>DI[d].x);
+ const ga="가나다라마바";
+ const reply=unknown
+  ?`안녕하십니까. 문의하신 민원을 접수했습니다.\n\n1. 주관 부서: 기업지원과가 1차 상담으로 필요한 내용을 확인한 뒤 담당 부서를 정해 함께 검토합니다.\n\n2. 확인할 사항: ${qs.join(", ")}\n\n3. 처리 예정: 1차 상담 후 담당 부서와 처리 일정을 한 번에 안내드리겠습니다.\n\n담당: 기업지원과 ○○○(044-○○○-○○○○)`
+  :`안녕하십니까. 문의하신 민원에 대해 관계 부서 합동 검토 계획을 한 번에 안내드립니다.\n\n1. 주관 부서: ${lead}가 전체 진행을 맡습니다. 앞으로 문의는 주관 부서 한 곳으로 해주시면 됩니다.\n\n2. 부서별 검토\n${seats.map((d,i)=>`${ga[i]}. ${DI[d].t}: ${d}${DI[d].x?"(관계 기관)":""}에서 ${DI[d].can.replace(/합니다\.$/,"합니다")}.`).join("\n")}\n\n3. 한 번에 준비할 서류: ${docs.join(", ")}\n\n4. 처리 예정: 각 검토를 같은 날 시작해 접수 후 약 ${end+2}일 안에 결과를 한 번에 회신드리겠습니다.\n\n담당: ${lead} ○○○(044-○○○-○○○○)`;
+ return{title:unknown?"관련 부서 확인이 필요한 기업민원":(topics.length>1?`${topics[0]} 등 ${topics.length}개 업무가 얽힌 민원`:`${topics[0]} 민원`),
+  issue:unknown?"민원 내용만으로는 소관 부서를 특정하기 어려워 기업지원과가 먼저 상담합니다.":`이 민원에는 ${topics.join(", ")} 업무가 함께 걸려 있습니다. 부서마다 차례로 문의하면 같은 서류를 여러 번 내고 처리가 길어집니다.`,
+  talk,lead,leadReason:unknown?"기업 애로 총괄 부서가 1차 상담 후 담당 부서를 정합니다.":`${DI[lead].t} 업무가 다른 검토의 전제가 되거나 비중이 가장 커서 ${lead}가 주관합니다.`,
+  plan,resolved:unknown?["1차 상담에서 사업 내용을 확인한 뒤 원탁을 다시 엽니다"]:["관련 부서 검토를 같은 날 시작하도록 정리",`요청 서류 ${docs.length}종을 한 목록으로 통합`,...(ext.length?[`관계 기관(${ext.join(", ")}) 안내를 회신문에 함께 포함`]:[])],
+  questions:qs,reply,rule:true};
 }
 async function run(text){
  if(busy)return;
@@ -345,7 +355,7 @@ async function run(text){
   else{await wait(700);d=ex}
   d.resolved=d.resolved||[];d.questions=d.questions||[];
   st.lead=d.lead;draw();status("");renderDeal(d);
-  if(d.rule)$("#deal").insertAdjacentHTML("afterbegin",`<p class="note" style="margin:0 0 10px">AI가 연결되지 않은 환경이라 키워드 규칙으로 시연한 결과입니다. 실제 서비스에서는 부서별 생성형 AI 에이전트가 진술과 합의안을 씁니다.</p>`);
+  if(d.rule)$("#deal").insertAdjacentHTML("afterbegin",`<p class="note" style="margin:0 0 10px">AI가 연결되지 않은 환경이라 부서별 업무 규칙으로 시연한 결과입니다. 실제 서비스에서는 부서별 생성형 AI 에이전트가 진술과 합의안을 씁니다.</p>`);
  }catch(e){
   status("");
   $("#deal").innerHTML=`<div class="err">${e&&e.code==="rate_limited"?"요청이 많아 잠시 후 다시 시도해 주세요.":e&&e.code==="not_granted"?"AI 사용이 허용되지 않아 데모 모드로 전환합니다. 예시 버튼으로 시연할 수 있습니다.":"회의 중 문제가 생겼습니다. 다시 시도해 주세요."}</div>`;
@@ -374,12 +384,13 @@ async function petition(c){
  }catch(e){n.textContent="작성에 실패했습니다. 다시 시도해 주세요."}finally{b.disabled=false}
 }
 
-function setMode(){const m=$("#mode");m.textContent=ai?"AI 연결됨":"시연 모드";m.classList.toggle("on",!!ai);m.title=ai?"생성형 AI 에이전트가 실시간으로 회의합니다":"예시 민원은 미리 생성된 회의로, 직접 쓴 민원은 키워드 규칙으로 시연됩니다"}
+function setMode(){const m=$("#mode");m.textContent=ai?"AI 연결됨":"시연 모드";m.classList.toggle("on",!!ai);m.title=ai?"생성형 AI 에이전트가 실시간으로 회의합니다":"예시 3건은 미리 생성된 회의로, 그 밖의 민원은 부서별 업무 규칙으로 시연됩니다"}
 function show(v){$("#v-a").hidden=v!=="a";$("#v-b").hidden=v!=="b";$("#tab-a").setAttribute("aria-selected",v==="a");$("#tab-b").setAttribute("aria-selected",v==="b");if(v==="a")draw()}
 
 const q=$("#q"),cnt=()=>{$("#cnt").textContent=q.value.length+"자"};
-$("#chips").innerHTML=S.map((s,i)=>`<button class="chip" data-i="${i}">${esc(s.label)}</button>`).join("");
-$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;q.value=S[+b.dataset.i].text;cnt();run(q.value)};
+const ALL=[...S,...EXTRA];
+$("#chips").innerHTML=ALL.map((s,i)=>`<button class="chip" data-i="${i}">${esc(s.label)}</button>`).join("");
+$("#chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;q.value=ALL[+b.dataset.i].text;cnt();run(q.value)};
 $("#go").onclick=()=>run(q.value);
 q.oninput=cnt;
 $("#tab-a").onclick=()=>show("a");$("#tab-b").onclick=()=>show("b");
