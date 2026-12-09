@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한자리 민원</title>
-<meta name="claude:search" content="복합 기업민원을 부서별 AI 에이전트가 원탁에 둘러앉아 각자 할 수 있는 일과 필요한 것을 진술하고 조정 에이전트가 주관 부서와 동시 처리 일정, 단일 회신문을 합의하는 프로토타입입니다. 반복되는 민원을 묶어 규제특례 건의서 초안을 만드는 규제 레이더 화면도 있습니다. 흰 바탕에 검정과 빨강의 원탁 그림과 일정 막대가 있는 행정 도구입니다.">
+<meta name="claude:search" content="복합 기업민원에 대해 관계 부서별 AI 에이전트가 소관 여부와 검토 조건을 제시하고 조정 에이전트가 검토 선후관계와 회신문 초안을 담은 협의 초안을 만드는 시연용 프로토타입입니다. 실증을 지연시킨 규정을 정리해 규제특례 건의서 초안을 만드는 규제 레이더 화면도 있습니다. 흰 바탕에 검정과 빨강의 원탁 그림과 일정 막대가 있는 행정 도구입니다.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* VOICE work: a civic tool for officials and business owners, calm and exact
@@ -62,6 +62,7 @@ svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font-family:inheri
 .st{font-size:12px;font-weight:800;padding:2px 7px;border:1.5px solid var(--ink);white-space:nowrap}
 .st.main{background:var(--red);border-color:var(--red);color:#fff}
 .st.no{border-style:dashed;color:var(--mut);border-color:var(--mut)}
+.st.chk{border-style:dashed;color:var(--red);border-color:var(--red)}
 .talk dl{margin:8px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
 .talk dt{color:var(--mut);white-space:nowrap}
 .talk dd{margin:0}
@@ -95,16 +96,17 @@ ul.ck.ok li::before{background:var(--red);border-color:var(--red)}
 .clu .n small{display:block;font-size:12px;color:var(--mut);font-weight:600}
 .clu b{display:block}
 .clu span{font-size:14px;color:var(--mut)}
+.lv{font-size:12px;font-weight:800;padding:3px 8px;margin-right:10px;border:1.5px solid var(--ink);white-space:nowrap}.lv-h{background:var(--red);border-color:var(--red);color:#fff}.lv-l{color:var(--mut);border-color:var(--mut)}
 .meter{width:90px;height:8px;background:var(--line);position:relative;margin-right:10px}
 .meter i{position:absolute;inset:0 auto 0 0;background:var(--red)}
 .foot{border-top:1px solid var(--line);padding:18px max(4vw,16px);font-size:13px;color:var(--mut)}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.deal{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.gr,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}.cols{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}.clu{grid-template-columns:3.6em minmax(0,1fr)}.clu .meter{display:none}}
+@media(max-width:600px){.gr,.axis{grid-template-columns:minmax(0,1fr)}.axis div:first-child{display:none}.cols{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}.clu{grid-template-columns:3.6em minmax(0,1fr)}.clu .lv{display:none}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>한자리 민원</b><span>부서가 한자리에 모이는 기업민원 AI · 프로토타입</span></div>
+  <div class="brand"><b>한자리 민원</b><span>복합 기업민원 협의 지원 AI · 시연용 프로토타입</span></div>
   <div class="tabs" role="tablist" aria-label="화면 선택">
     <button id="tab-a" role="tab" aria-selected="true">민원 원탁회의</button>
     <button id="tab-b" role="tab" aria-selected="false">규제 레이더</button>
@@ -115,8 +117,8 @@ ul.ck.ok li::before{background:var(--red);border-color:var(--red)}
 <main id="v-a">
   <div class="grid">
     <section>
-      <h1>여러 부서의 검토를 AI 에이전트가 한자리에 모읍니다</h1>
-      <p class="lead">여러 부서가 얽힌 기업민원을 넣으면 관련 부서마다 AI 에이전트가 자리에 앉아 할 수 있는 일과 다른 부서에 필요한 것을 말합니다. 조정 에이전트가 주관 부서, 동시 처리 일정, 하나로 묶은 회신문을 합의안으로 냅니다.</p>
+      <h1>복합 기업민원의 부서 간 협의를 AI가 미리 준비합니다</h1>
+      <p class="lead">기업민원을 넣으면 관계 부서별 AI 에이전트가 자기 부서의 업무·법령 범위에서 소관 여부, 검토 조건, 필요 서류를 제시합니다. 조정 에이전트가 검토 선후관계와 통합 서류 목록, 회신문 초안을 담은 협의 초안을 만들고 의견이 엇갈리는 항목은 '확인 필요'로 남깁니다. 배정과 회신은 담당 공무원이 확정합니다.</p>
       <label class="f" for="q">기업 애로사항</label>
       <textarea id="q" placeholder="겪고 있는 애로를 평소 말투로 적어 주세요. 예) 가게 앞 보도에 테라스를 두고 싶은데…"></textarea>
       <div class="chips" id="chips" aria-label="예시 민원"></div>
@@ -132,10 +134,10 @@ ul.ck.ok li::before{background:var(--red);border-color:var(--red)}
 <main id="v-b" hidden>
   <div class="grid">
     <section>
-      <h1>같은 민원이 쌓이면, 규제를 바꿀 근거가 됩니다</h1>
-      <p class="lead">원탁회의에서 "현행 기준이 불명확"하거나 "규정상 어렵다"로 끝난 민원을 AI가 원인 규정별로 묶습니다. 건수가 쌓인 묶음은 규제특례·제도개선 건의서 초안이 됩니다.</p>
+      <h1>실증을 지연시킨 규정을 찾아 제도 개선 근거로 만듭니다</h1>
+      <p class="lead">협의에서 "기준이 불명확"하거나 "규정상 어렵다"로 끝난 사안을 AI가 원인 규정별로 정리합니다. 건수만 보지 않고 실증 지연 기간, 사업 영향, 규정 명확성, 안전 쟁점을 함께 봅니다. 한 건이라도 실증을 멈추게 한 사안은 바로 검토 대상이 됩니다.</p>
       <div id="clusters"></div>
-      <p class="note">건수와 민원은 시연용 가상 데이터입니다.</p>
+      <p class="note">건수·지연 기간·영향은 시연용 가상 데이터입니다. 건의 여부는 담당 공무원이 검토해 결정합니다.</p>
     </section>
     <section id="cdetail"></section>
   </div>
@@ -178,18 +180,18 @@ const DEPTS=Object.fromEntries(Object.entries(DI).map(([k,v])=>[k,(v.x?"[외부]
 const DN=Object.keys(DEPTS);
 const S=[
 {label:"배송로봇 실증",text:"5-1생활권에서 자율주행 배송로봇 실증을 준비하는 스타트업입니다. 보도와 공원 산책로에서 로봇을 운행하려면 어떤 허가가 필요한지, 충전 스테이션을 공영주차장 한쪽에 둘 수 있는지 문의드립니다. 관련된 곳이 여러 군데라 한 번에 확인하고 싶습니다. 다음 달에 시범운행을 하고 싶습니다.",
- title:"배송로봇 보도·공원 운행과 충전시설 설치",issue:"운행 인증, 공원 통행, 주차장 시설 설치가 각각 다른 곳 소관이라 차례로 문의하면 시범운행 전에 협의가 끝나지 않습니다.",
+ title:"배송로봇 보도·공원 운행과 충전시설 설치",issue:"운행 인증, 공원 사용, 주차장 시설 검토가 서로 다른 기관에 걸려 있고 인증 결과가 공원 검토의 전제가 됩니다.",
  talk:[
   {dept:"스마트도시과",stance:"주관 가능",can:"시범도시 실증 구역과 일정을 총괄하고 관계 부서 합동 검토를 소집합니다.",need:"운행안전인증 결과, 공원·주차장 사용 가능 여부.",basis:"국가시범도시 실증 지원 업무"},
   {dept:"공원관리과",stance:"협조",can:"산책로 운행 시간대와 구간을 조건으로 공원 사용 허가를 검토합니다.",need:"운행 경로도, 보험 가입 증빙, 운행안전인증서.",basis:"공원 시설 사용 허가 업무"},
   {dept:"교통정책과",stance:"협조",can:"공영주차장 일부 면의 사용허가와 설치 위치 현장 확인을 맡습니다.",need:"충전설비 도면과 전력 용량.",basis:"공영주차장 관리, 공유재산 사용허가"},
-  {dept:"도로과",stance:"해당 없음",can:"보도 운행 자체는 점용허가 대상이 아니라고 봅니다. 보도에 시설물을 둘 때만 관여합니다.",need:"없음",basis:"도로점용허가 업무 범위"},
+  {dept:"도로과",stance:"확인 필요",can:"보도에 시설물을 두는지와 운행 방식에 따라 도로점용허가 대상 여부가 달라져 계획을 받아 판단합니다.",need:"보도 운행 경로와 설치물 유무.",basis:"도로점용허가 업무(조건 확인 필요)"},
   {dept:"로봇산업진흥원",stance:"협조",can:"보도 운행 전 필요한 실외이동로봇 운행안전인증 절차를 안내합니다.",need:"로봇 사양서(무게·최고속도)와 시험 일정.",basis:"지능형 로봇법상 운행안전인증(확인 필요)"}],
  lead:"스마트도시과",leadReason:"실증 일정이 핵심이고 세 기관의 결과를 모아야 하므로 실증 총괄 부서가 주관합니다.",
- plan:[{dept:"스마트도시과",action:"합동 검토 소집, 실증 구역 확정",start:0,days:5},{dept:"로봇산업진흥원",action:"운행안전인증 신청·시험",start:0,days:20},{dept:"공원관리과",action:"산책로 사용 조건 검토",start:3,days:10},{dept:"교통정책과",action:"주차장 사용허가·현장 확인",start:3,days:12},{dept:"스마트도시과",action:"단일 회신, 조건부 시범운행",start:20,days:3}],
- resolved:["도로과는 보도 시설물이 없으면 빠지는 것으로 정리","공원 사용 허가는 인증서 제출을 조건으로 먼저 검토 시작","세 곳의 요청 서류를 한 목록으로 합쳐 기업에 한 번만 요청"],
+ plan:[{dept:"스마트도시과",action:"합동 검토 소집, 실증 구역 확정",start:0,days:5},{dept:"로봇산업진흥원",action:"운행안전인증 신청·시험",start:0,days:20},{dept:"공원관리과",action:"산책로 사용 조건 검토",start:3,days:10},{dept:"교통정책과",action:"주차장 사용허가·현장 확인",start:3,days:12},{dept:"도로과",action:"점용허가 대상 여부 확인",start:3,days:5},{dept:"스마트도시과",action:"통합 회신, 조건부 시범운행",start:20,days:3}],
+ resolved:["확인 필요: 도로점용허가 대상 여부는 보도 설치물 계획을 받은 뒤 도로과가 판단","공원 사용 허가는 인증서 제출을 조건으로 먼저 검토 시작","세 곳의 요청 서류를 한 목록으로 합쳐 기업에 한 번만 요청"],
  questions:["로봇의 무게와 최고 속도","운행 희망 경로와 시간대","충전 스테이션 크기와 전력 용량"],
- reply:"안녕하십니까. 배송로봇 실증 관련 문의에 대해 관계 부서 합동 검토 결과를 한 번에 안내드립니다.\n\n1. 주관 부서: 스마트도시과가 실증 일정과 부서 간 협의를 총괄합니다. 앞으로 문의는 주관 부서 한 곳으로 해주시면 됩니다.\n\n2. 검토 결과\n가. 보도 운행: 운행 전 실외이동로봇 운행안전인증이 필요하며 로봇산업진흥원에서 절차를 안내합니다.\n나. 공원 산책로: 공원관리과에서 운행 시간대·구간을 조건으로 사용 허가를 검토하며 인증서는 허가 전까지 제출하시면 됩니다.\n다. 충전 스테이션: 교통정책과에서 공영주차장 일부 면의 사용허가와 설치 위치를 현장 확인합니다.\n라. 보도에 별도 시설물을 두지 않으면 도로점용허가는 필요하지 않습니다.\n\n3. 한 번에 준비할 서류: 로봇 사양서, 운행 경로도, 보험 가입 계획, 충전설비 도면\n\n위 절차를 동시에 진행하면 약 23일 안에 조건부 시범운행이 가능할 것으로 예상됩니다.\n담당: 스마트도시과 ○○○(044-○○○-○○○○)"},
+ reply:"안녕하십니까. 배송로봇 실증 관련 문의에 대해 관계 부서 합동 검토 결과를 한 번에 안내드립니다.\n\n1. 주관 부서: 스마트도시과가 실증 일정과 부서 간 협의를 총괄합니다. 앞으로 문의는 주관 부서 한 곳으로 해주시면 됩니다.\n\n2. 검토 결과\n가. 보도 운행: 운행 전 실외이동로봇 운행안전인증이 필요하며 로봇산업진흥원에서 절차를 안내합니다.\n나. 공원 산책로: 공원관리과에서 운행 시간대·구간을 조건으로 사용 허가를 검토하며 인증서는 허가 전까지 제출하시면 됩니다.\n다. 충전 스테이션: 교통정책과에서 공영주차장 일부 면의 사용허가와 설치 위치를 현장 확인합니다.\n라. 도로점용허가: 보도에 시설물을 두는지에 따라 대상 여부가 달라지므로 설치 계획을 받아 도로과에서 확인합니다.\n\n3. 한 번에 준비할 서류: 로봇 사양서, 운행 경로도, 보험 가입 계획, 충전설비 도면\n\n위 절차를 동시에 진행하면 약 23일 안에 조건부 시범운행이 가능할 것으로 예상됩니다.\n담당: 스마트도시과 ○○○(044-○○○-○○○○)"},
 {label:"공장 창고 증축",text:"부강면에서 자동차 부품 공장을 운영하고 있습니다. 수출 물량이 늘어 공장 옆 부지에 창고를 증축하려고 건축허가를 넣었는데, 도시계획 쪽 협의가 필요하다는 말만 듣고 한 달째 진행이 안 됩니다. 무엇을 더 내야 하는지 모르겠고 증축 자금 지원 방법도 궁금합니다.",
  title:"공장 창고 증축 허가 지연과 시설자금",issue:"건축허가가 개발행위 협의를 기다리며 멈춰 있고 어느 부서도 보완 목록을 한 번에 주지 않았습니다.",
  talk:[
@@ -198,7 +200,7 @@ const S=[
   {dept:"기업지원과",stance:"협조",can:"시 자체 기업 지원사업과 이차보전 사업을 안내합니다.",need:"증축 면적과 예상 공사비.",basis:"기업 애로 총괄·자금 지원사업"},
   {dept:"중소벤처기업진흥공단",stance:"협조",can:"시설자금 정책자금 융자 요건과 신청 시기를 안내합니다.",need:"최근 매출·수출 실적.",basis:"정책자금 융자 업무"}],
  lead:"건축과",leadReason:"허가 신청 건을 이미 갖고 있어 보완 목록을 통합하는 데 가장 빠릅니다.",
- plan:[{dept:"건축과",action:"보완 목록 통합 안내",start:0,days:2},{dept:"도시계획과",action:"개발행위 협의 의견 회신",start:2,days:7},{dept:"기업지원과",action:"지원사업 매칭",start:0,days:3},{dept:"중소벤처기업진흥공단",action:"시설자금 상담",start:2,days:5},{dept:"건축과",action:"허가 처리, 단일 회신",start:9,days:5}],
+ plan:[{dept:"건축과",action:"보완 목록 통합 안내",start:0,days:2},{dept:"도시계획과",action:"개발행위 협의 의견 회신",start:2,days:7},{dept:"기업지원과",action:"지원사업 매칭",start:0,days:3},{dept:"중소벤처기업진흥공단",action:"시설자금 상담",start:2,days:5},{dept:"건축과",action:"허가 처리, 통합 회신",start:9,days:5}],
  resolved:["지연 원인(배치도 보완)을 기업에 처음으로 명시","자금 상담은 허가 처리와 동시에 진행","보완 서류를 한 번에 요청"],
  questions:["허가 신청 접수번호","증축 면적과 예상 공사비"],
  reply:"안녕하십니까. 창고 증축 관련 민원에 대해 관계 부서 합동 검토 결과를 안내드립니다.\n\n1. 주관 부서: 건축과가 허가 처리와 보완 안내를 총괄합니다.\n\n2. 검토 결과\n가. 지연 원인: 개발행위허가 협의를 위한 배치도 보완이 필요합니다. 도시계획과는 보완 서류를 받은 뒤 7일 안에 의견을 회신합니다.\n나. 자금: 기업지원과의 지원사업과 중소벤처기업진흥공단의 시설자금 상담을 허가 처리와 동시에 진행합니다.\n\n3. 한 번에 준비할 서류: 수정 배치도, 토지이용계획확인서, 증축 면적·공사비 자료\n\n담당: 건축과 ○○○(044-○○○-○○○○)"},
@@ -210,17 +212,18 @@ const S=[
   {dept:"KOTRA",stance:"협조",can:"바이어 신용조사와 현지 수입 규정을 안내합니다.",need:"바이어 정보, 품목 원재료.",basis:"해외 무역관 지원"},
   {dept:"기업지원과",stance:"협조",can:"시 수출 초보기업 지원사업과 연계합니다.",need:"없음",basis:"판로 지원사업"}],
  lead:"식품안전과",leadReason:"영업 형태 변경이 다른 지원을 받기 위한 선행 조건입니다.",
- plan:[{dept:"식품안전과",action:"시설 기준 점검·등록 변경",start:0,days:12},{dept:"KOTRA",action:"바이어 신용조사·수입 규정",start:0,days:7},{dept:"중소벤처기업청",action:"수출 지원사업 신청 준비",start:5,days:7},{dept:"기업지원과",action:"시 지원사업 연계, 단일 회신",start:10,days:3}],
+ plan:[{dept:"식품안전과",action:"시설 기준 점검·등록 변경",start:0,days:12},{dept:"KOTRA",action:"바이어 신용조사·수입 규정",start:0,days:7},{dept:"중소벤처기업청",action:"수출 지원사업 신청 준비",start:5,days:7},{dept:"기업지원과",action:"시 지원사업 연계, 통합 회신",start:10,days:3}],
  resolved:["지원사업 신청 준비를 등록 변경과 겹쳐서 진행","바이어 검증을 처음부터 병행"],
  questions:["작업장 면적과 살균 설비 여부","원재료에 육류·유제품 포함 여부"],
  reply:"안녕하십니까. 식품 수출 준비 관련 문의에 대해 관계 기관 합동 검토 결과를 안내드립니다.\n\n1. 주관 부서: 식품안전과가 영업 형태 변경을 먼저 진행하며 전체 일정을 안내합니다.\n\n2. 검토 결과: 수출용 생산을 위한 식품제조가공업 등록 여부를 검토하며 시설 기준 사전 점검을 받으실 수 있습니다. 바이어 신용조사(KOTRA)와 수출 지원사업 준비(중소벤처기업청)는 동시에 진행합니다.\n\n3. 한 번에 준비할 서류: 작업장 평면도, 설비 목록, 제품 원재료 배합비, 바이어 정보\n\n담당: 식품안전과 ○○○(044-○○○-○○○○)"}
 ];
 const CLU=[
- {n:7,t:"실외 배송로봇의 공원 내 통행 기준 불명확",rule:"공원 내 이동장치 통행 관련 규정(확인 필요)",ex:["산책로 시험 운행 문의 3건","야간 배송 운행 문의 2건","공원 내 충전 거점 문의 2건"],pet:"1. 건의 배경\n국가시범도시 실증 기업 7곳이 공원 산책로에서 실외 배송로봇 운행 가능 여부를 문의했으나 공원 내 이동장치 통행 기준이 명확하지 않아 부서마다 판단이 달랐습니다.\n\n2. 현행 문제\n운행안전인증을 받은 로봇이라도 공원 구간 통행 기준이 없어 건별 사용 허가에 의존하며 처리 기간이 길고 결과가 일정하지 않습니다.\n\n3. 건의 내용\n가. 시범도시 실증 구역 공원에 한해 인증 로봇의 통행 시간대·속도 기준을 규제특례로 정해 일괄 허용\n나. 운행 데이터(사고·민원)를 6개월 단위로 공개해 확대 여부 판단\n\n4. 기대 효과\n건별 허가 절차를 줄이고 실증 결과를 근거로 제도화를 검토할 수 있습니다.\n\n※ 근거 법령과 소관 부처는 담당자 확인 후 확정"},
- {n:5,t:"공영주차장 내 민간 충전설비 설치 절차",rule:"공유재산 사용허가 절차",ex:["로봇 충전 스테이션 3건","전동 킥보드 충전 거점 2건"],pet:""},
- {n:3,t:"소규모 식품기업 수출용 영업 형태 전환",rule:"식품 영업 종류별 시설 기준",ex:["수출 시 영업 형태 문의 3건"],pet:""},
- {n:2,t:"실증 장비 임시 설치 시 건축물 해당 여부",rule:"가설건축물 기준",ex:["실증용 컨테이너 관제실 2건"],pet:""}
+ {n:7,d:45,imp:"실증 중단",clr:"기준 없음",safe:"보행자 안전",lv:"높음",t:"실외 배송로봇의 공원 내 통행 기준 불명확",rule:"공원 내 이동장치 통행 관련 규정(확인 필요)",ex:["산책로 시험 운행 문의 3건","야간 배송 운행 문의 2건","공원 내 충전 거점 문의 2건"],pet:"1. 건의 배경\n국가시범도시 실증 기업 7곳이 공원 산책로에서 실외 배송로봇 운행 가능 여부를 문의했으나 공원 내 이동장치 통행 기준이 명확하지 않아 부서마다 판단이 달랐습니다.\n\n2. 현행 문제\n운행안전인증을 받은 로봇이라도 공원 구간 통행 기준이 없어 건별 사용 허가에 의존하며 처리 기간이 길고 결과가 일정하지 않습니다.\n\n3. 건의 내용\n가. 시범도시 실증 구역 공원에 한해 인증 로봇의 통행 시간대·속도 기준을 규제특례로 정해 일괄 허용\n나. 운행 데이터(사고·민원)를 6개월 단위로 공개해 확대 여부 판단\n\n4. 기대 효과\n건별 허가 절차를 줄이고 실증 결과를 근거로 제도화를 검토할 수 있습니다.\n\n※ 근거 법령과 소관 부처는 담당자 확인 후 확정"},
+ {n:5,d:20,imp:"일정 지연",clr:"절차 분산",safe:"전기 안전",lv:"중간",t:"공영주차장 내 민간 충전설비 설치 절차",rule:"공유재산 사용허가 절차",ex:["로봇 충전 스테이션 3건","전동 킥보드 충전 거점 2건"],pet:""},
+ {n:3,d:15,imp:"일정 지연",clr:"기준 있음",safe:"식품 위생",lv:"낮음",t:"소규모 식품기업 수출용 영업 형태 전환",rule:"식품 영업 종류별 시설 기준",ex:["수출 시 영업 형태 문의 3건"],pet:""},
+ {n:1,d:60,imp:"실증 중단",clr:"해석 엇갈림",safe:"구조 안전",lv:"높음",t:"실증 장비 임시 설치 시 건축물 해당 여부",rule:"가설건축물 기준",ex:["실증용 컨테이너 관제실 1건(가설건축물 해당 여부 해석이 부서마다 달라 실증 착수 지연)"],pet:""}
 ];
+CLU.sort((a,b)=>({"높음":0,"중간":1,"낮음":2}[a.lv]-{"높음":0,"중간":1,"낮음":2}[b.lv])||b.n-a.n);
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const wait=ms=>new Promise(ok=>setTimeout(ok,ms));
@@ -233,7 +236,7 @@ function draw(){
  const nar=W<600,cx=W/2,r=Math.max(22,Math.min(W,H)*.07),cy=H/2+4,R=Math.min(nar?W/2-r*1.3-58:W/2-r*1.3-130,H/2-r*1.3-34);
  const seats=st.seats.length?st.seats:["","","",""];
  let h=`<ellipse cx="${cx}" cy="${cy+R*.1}" rx="${R*1.03}" ry="${R}" fill="var(--soft)"/><circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--bg)" stroke="var(--ink)" stroke-width="3"/>`;
- h+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="16" font-weight="800" fill="${st.lead?"var(--red)":"var(--ink)"}">${st.lead?"합의 완료":st.seats.length?"조정 에이전트":"원탁"}</text><text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="13" fill="var(--mut)">${st.lead?"주관 "+esc(st.lead):st.seats.length?st.seats.length+"개 부서 참석":"민원을 기다리는 중"}</text>`;
+ h+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" font-size="16" font-weight="800" fill="${st.lead?"var(--red)":"var(--ink)"}">${st.lead?"초안 작성":st.seats.length?"조정 에이전트":"원탁"}</text><text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="13" fill="var(--mut)">${st.lead?"주관 "+esc(st.lead):st.seats.length?st.seats.length+"개 부서 참석":"민원을 기다리는 중"}</text>`;
  seats.forEach((d,i)=>{
   const a=-Math.PI/2+i*2*Math.PI/seats.length,ca=Math.cos(a),sa=Math.sin(a),x=cx+ca*(R+r*1.3),y=cy+sa*(R+r*1.3);
   const t=st.talk[i],isLead=st.lead&&d===st.lead,on=i===st.speaking,no=t&&t.stance==="해당 없음";
@@ -244,7 +247,7 @@ function draw(){
   const top=Math.abs(sa)>.9,side=!nar&&(Math.abs(ca)>.55||top),dir=top?1:(ca>0?1:-1),anc=side?(dir>0?"start":"end"):"middle",tx=side?x+dir*(r+8):x,ty=side?y+5:y+r+18;
   const nm=nar&&d.length>7?d.slice(0,6)+"…":d;
   h+=`<text x="${tx}" y="${ty}" text-anchor="${anc}" font-size="14" font-weight="800" fill="${isLead?"var(--red)":"var(--ink)"}" ${no?'opacity=".6"':""}>${esc(nm)}</text>`;
-  if(t)h+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="800" fill="${isLead||on?"#fff":"var(--ink)"}" style="stroke:none">${isLead?"주관":no?"제외":t.stance==="주관 가능"?"후보":"협조"}</text>`;
+  if(t)h+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="800" fill="${isLead||on?"#fff":t.stance==="확인 필요"?"var(--red)":"var(--ink)"}" style="stroke:none">${isLead?"주관":no?"제외":t.stance==="확인 필요"?"확인":t.stance==="주관 가능"?"후보":"협조"}</text>`;
  });
  svg.innerHTML=h;
 }
@@ -254,22 +257,22 @@ const status=(t,b)=>{$("#status").innerHTML=t?`${b?"<i></i>":""}${esc(t)}`:""};
 function renderMinutes(m){
  if(!m){$("#minutes").innerHTML="";return}
  $("#minutes").innerHTML=`<h2>회의록: ${esc(m.title)}</h2><p class="issue">${esc(m.issue)}</p>
- <div class="talks">${m.seats.map((d,i)=>{const t=m.talk[i];return `<div class="talk"><div class="who">${esc(d)} 에이전트 ${t?`<span class="st ${t.stance==="주관 가능"?"main":t.stance==="해당 없음"?"no":""}">${esc(t.stance)}</span>`:""}</div>${t?`<dl><dt>할 수 있는 일</dt><dd>${esc(t.can)}</dd><dt>필요한 것</dt><dd>${esc(t.need)}</dd><dt>근거</dt><dd>${esc(t.basis)}</dd></dl>`:`<div class="wait">발언 준비 중…</div>`}</div>`}).join("")}</div>`;
+ <div class="talks">${m.seats.map((d,i)=>{const t=m.talk[i];return `<div class="talk"><div class="who">${esc(d)} 에이전트 ${t?`<span class="st ${t.stance==="주관 가능"?"main":t.stance==="해당 없음"?"no":t.stance==="확인 필요"?"chk":""}">${esc(t.stance)}</span>`:""}</div>${t?`<dl><dt>할 수 있는 일</dt><dd>${esc(t.can)}</dd><dt>필요한 것</dt><dd>${esc(t.need)}</dd><dt>근거</dt><dd>${esc(t.basis)}</dd></dl>`:`<div class="wait">발언 준비 중…</div>`}</div>`}).join("")}</div>`;
 }
 
 function renderDeal(d){
  if(!d){$("#deal").innerHTML="";return}
  const plan=d.plan.map(p=>({...p,start:Math.max(0,+p.start||0),days:Math.max(1,+p.days||1)}));
  const seq=plan.reduce((s,p)=>s+p.days,0),par=Math.max(...plan.map(p=>p.start+p.days));
- $("#deal").innerHTML=`<div class="deal"><div><h2>합의안: 주관 ${esc(d.lead)}</h2><p class="issue">${esc(d.leadReason)}</p></div>
- <div class="big"><div class="from"><b>${seq}일</b><span>부서별로 차례 처리</span></div><div class="to">${par}일<span>원탁 합의 후 동시 처리</span></div></div></div>
+ $("#deal").innerHTML=`<div class="deal"><div><h2>협의 초안: 주관 ${esc(d.lead)}</h2><p class="issue">${esc(d.leadReason)}</p></div>
+ <div class="big"><div class="from"><b>${seq}일</b><span>가정: 차례로 진행</span></div><div class="to">${par}일<span>가정: 병행 가능한 검토 동시 진행</span></div></div></div>
  <div class="gantt">${plan.map(p=>`<div class="gr"><div><b>${esc(p.dept)}</b><small>${esc(p.action)}</small></div><div class="lane"><div class="bar ${p.dept===d.lead?"main":""}" style="left:${100*p.start/par}%;width:${100*p.days/par}%">${p.days}일</div></div></div>`).join("")}
  <div class="axis"><div></div><div><span>접수</span><span>${Math.round(par/2)}일</span><span>${par}일</span></div></div></div>
- <p class="note">처리 기간은 시연용 예상치입니다. 실제 서비스에서는 같은 유형 민원의 실제 처리 기간 통계로 계산하고, 배정과 회신은 담당 공무원이 확정합니다.</p>
- <div class="cols"><div><h3>회의에서 정리된 쟁점</h3><ul class="ck ok">${d.resolved.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
+ <p class="note">처리 기간은 가상 일정으로 계산한 병행 처리 예시이며 실측 성과가 아닙니다. 외부 기관 일정은 시가 정할 수 없어 실제 서비스에서는 같은 유형 민원의 처리 이력으로 추정하고, 배정과 회신은 담당 공무원이 확정합니다.</p>
+ <div class="cols"><div><h3>정리된 사항과 확인 필요 사항</h3><ul class="ck ok">${d.resolved.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>
  <div><h3>기업에 한 번만 물어볼 것</h3><ul class="ck">${d.questions.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>
- <h3>기업에 보내는 단일 회신문</h3>
- <textarea id="reply" aria-label="단일 회신문">${esc(d.reply)}</textarea>
+ <h3>기업에 보낼 통합 회신문 초안</h3>
+ <textarea id="reply" aria-label="통합 회신문">${esc(d.reply)}</textarea>
  <div class="row"><button class="btn ghost" id="copy">회신문 복사</button><span class="note" id="cnote">담당 공무원이 검토·수정 후 발송합니다.</span></div>`;
  $("#copy").onclick=async()=>{try{await navigator.clipboard.writeText($("#reply").value);$("#cnote").textContent="복사했습니다"}catch{$("#cnote").textContent="직접 선택해 복사해 주세요"}};
 }
@@ -282,14 +285,14 @@ const P_SEATS=t=>`세종 국가시범도시 기업민원의 관련 부서를 고
 const P_AGENT=(t,d,m)=>`당신은 "${d}"를 대리하는 AI 에이전트입니다. 업무 범위: ${DEPTS[d]}.
 원탁회의 쟁점: ${m.issue}
 민원: """${t}"""
-업무 범위 안에서만 정직하게 진술하세요. 소관이 아니면 stance를 "해당 없음"으로 하고 이유를 쓰세요. 법령은 확신이 없으면 "(확인 필요)"를 붙이세요. ${STYLE}
+업무 범위 안에서만 정직하게 진술하세요. 소관이 아니면 stance를 "해당 없음"으로, 계획·조건을 더 받아야 판단할 수 있으면 "확인 필요"로 하고 이유를 쓰세요. 단정하지 말고 판단 조건을 쓰세요. 법령은 확신이 없으면 "(확인 필요)"를 붙이세요. ${STYLE}
 JSON만 출력:
-{"stance":"주관 가능|협조|해당 없음","can":"우리가 할 수 있는 일 한 문장","need":"다른 부서·기업에 필요한 것 한 문장","basis":"근거 업무·법령 짧게"}`;
-const P_DEAL=(t,m)=>`당신은 원탁회의 조정 에이전트입니다. 부서 진술을 바탕으로 합의안을 만드세요. "해당 없음" 부서는 계획에서 빼고 서로 기다리지 않아도 되는 일은 같은 날 시작하게 하세요(start는 접수일로부터 시작일, days는 소요일). ${STYLE}
+{"stance":"주관 가능|협조|확인 필요|해당 없음","can":"우리가 할 수 있는 일 한 문장","need":"다른 부서·기업에 필요한 것 한 문장","basis":"근거 업무·법령 짧게"}`;
+const P_DEAL=(t,m)=>`당신은 원탁회의 조정 에이전트입니다. 부서 검토 의견을 바탕으로 협의 초안을 만드세요. 부서 의견이 엇갈리거나 조건이 불확실한 항목은 자동으로 정하지 말고 resolved에 "확인 필요: "로 시작해 남기세요. 외부 기관 승인과 시 내부 검토를 구분하세요. "해당 없음" 부서는 계획에서 빼고 서로 기다리지 않아도 되는 일은 같은 날 시작하게 하세요(start는 접수일로부터 시작일, days는 소요일). ${STYLE}
 JSON만 출력:
 민원: """${t}"""
 진술: ${JSON.stringify(m.seats.map((d,i)=>({dept:d,...m.talk[i]})))}
-형식: {"lead":"주관 부서명(진술 부서 중)","leadReason":"한 문장","plan":[{"dept":"","action":"15자 이내","start":0,"days":1}],"resolved":["정리된 쟁점 2~3개"],"questions":["기업에 한 번만 물어볼 것 2~3개"],"reply":"기업에 보낼 단일 회신문(공문 어투, 주관 부서, 부서별 검토 결과, 한 번에 준비할 서류, 500자 내외, 연락처는 ○○○)"}`;
+형식: {"lead":"주관 부서명(진술 부서 중)","leadReason":"한 문장","plan":[{"dept":"","action":"15자 이내","start":0,"days":1}],"resolved":["정리된 사항 또는 확인 필요 사항 2~3개"],"questions":["기업에 한 번만 물어볼 것 2~3개"],"reply":"기업에 보낼 통합 회신문(공문 어투, 주관 부서, 부서별 검토 결과, 한 번에 준비할 서류, 500자 내외, 연락처는 ○○○)"}`;
 
 const EXTRA=[
  {label:"카페 테라스·채용",text:"조치원읍에서 카페를 운영합니다. 가게 앞 보도에 테라스 테이블을 두고 싶은데 허가가 되는지, 영업신고도 바꿔야 하는지 궁금합니다. 아르바이트 대신 정규직을 뽑으면 인건비 지원도 받을 수 있나요?"},
@@ -317,7 +320,7 @@ function ruleCase(text){
  const leadOwn={dept:lead,action:DI[lead].t+" 검토",start:2,days:DI[lead].days};
  if(!unknown)plan.push(leadOwn);
  const end=Math.max(...plan.map(p=>p.start+p.days));
- plan.push({dept:lead,action:"단일 회신",start:end,days:2});
+ plan.push({dept:lead,action:"통합 회신",start:end,days:2});
  const docs=[...new Set(seats.map(d=>DI[d].doc))].slice(0,6);
  const qs=seats.map(d=>DI[d].q).slice(0,3);
  const ext=seats.filter(d=>DI[d].x);
@@ -349,13 +352,13 @@ async function run(text){
    else{await wait(650);m.talk[i]=ex.talk[i]}
    st.talk=m.talk;renderMinutes(m);
   }
-  st.speaking=-1;status("조정 에이전트가 합의안을 쓰는 중",true);draw();
+  st.speaking=-1;status("조정 에이전트가 협의 초안을 쓰는 중",true);draw();
   let d;
   if(ai){d=await ai.json(P_DEAL(text,m));if(!m.seats.includes(d.lead))d.lead=m.seats[0];d.plan=(d.plan||[]).filter(p=>p&&p.dept);if(!d.plan.length)throw{}}
   else{await wait(700);d=ex}
   d.resolved=d.resolved||[];d.questions=d.questions||[];
   st.lead=d.lead;draw();status("");renderDeal(d);
-  if(d.rule)$("#deal").insertAdjacentHTML("afterbegin",`<p class="note" style="margin:0 0 10px">AI가 연결되지 않은 환경이라 부서별 업무 규칙으로 시연한 결과입니다. 실제 서비스에서는 부서별 생성형 AI 에이전트가 진술과 합의안을 씁니다.</p>`);
+  if(d.rule)$("#deal").insertAdjacentHTML("afterbegin",`<p class="note" style="margin:0 0 10px">AI가 연결되지 않은 환경이라 부서별 업무 규칙으로 시연한 결과입니다. 실제 서비스에서는 부서별 생성형 AI 에이전트가 검토 의견과 협의 초안을 씁니다.</p>`);
  }catch(e){
   status("");
   $("#deal").innerHTML=`<div class="err">${e&&e.code==="rate_limited"?"요청이 많아 잠시 후 다시 시도해 주세요.":e&&e.code==="not_granted"?"AI 사용이 허용되지 않아 데모 모드로 전환합니다. 예시 버튼으로 시연할 수 있습니다.":"회의 중 문제가 생겼습니다. 다시 시도해 주세요."}</div>`;
@@ -365,9 +368,9 @@ async function run(text){
 
 function renderClusters(){
  const max=Math.max(...CLU.map(c=>c.n));
- $("#clusters").innerHTML=CLU.map((c,i)=>`<button class="clu" data-i="${i}" aria-current="${i===cs}"><div class="n">${c.n}<small>건</small></div><div><b>${esc(c.t)}</b><span>원인 규정: ${esc(c.rule)}</span></div><div class="meter" aria-hidden="true"><i style="width:${100*c.n/max}%"></i></div></button>`).join("");
+ $("#clusters").innerHTML=CLU.map((c,i)=>`<button class="clu" data-i="${i}" aria-current="${i===cs}"><div class="n">${c.d}<small>일 지연</small></div><div><b>${esc(c.t)}</b><span>${c.n}건 · ${esc(c.imp)} · 규정 ${esc(c.clr)} · ${esc(c.safe)}</span></div><div class="lv lv-${c.lv==="높음"?"h":c.lv==="중간"?"m":"l"}">우선 ${esc(c.lv)}</div></button>`).join("");
  const c=CLU[cs];
- $("#cdetail").innerHTML=`<div style="border-top:4px solid var(--ink);padding-top:14px"><h2>${esc(c.t)}</h2><p class="note">원인 규정: ${esc(c.rule)}</p>
+ $("#cdetail").innerHTML=`<div style="border-top:4px solid var(--ink);padding-top:14px"><h2>${esc(c.t)}</h2><p class="note">원인 규정: ${esc(c.rule)} · 평균 지연 ${c.d}일 · ${esc(c.imp)} · 규정 ${esc(c.clr)} · 안전 쟁점: ${esc(c.safe)}</p>
  <h3>묶인 민원</h3><ul class="ck">${c.ex.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
  <div class="row"><button class="btn" id="mkpet">규제특례 건의서 초안 만들기</button><span class="note" id="pnote"></span></div>
  <textarea id="petition" aria-label="건의서 초안" style="margin-top:12px" placeholder="버튼을 누르면 초안이 여기에 작성됩니다.">${esc(c.draft||"")}</textarea></div>`;
@@ -378,13 +381,13 @@ async function petition(c){
  const b=$("#mkpet"),n=$("#pnote"),ta=$("#petition");b.disabled=true;n.textContent="작성 중…";
  try{
   if(ai){ta.value="";const out=await ai(`국가시범도시(세종) 지자체가 중앙부처에 보낼 규제특례·제도개선 건의서 초안을 쓰세요. 목차: 1. 건의 배경 2. 현행 문제 3. 건의 내용 4. 기대 효과. 600자 내외, 공문 어투. 확인되지 않은 법령 조문은 쓰지 말고 "※ 근거 법령은 담당자 확인"으로 마무리. ${STYLE} 본문만 출력.
-묶음: ${c.t} (${c.n}건)\n원인 규정: ${c.rule}\n세부: ${c.ex.join(", ")}`,{onText:({text})=>{ta.value=text}});ta.value=out.text;n.textContent="담당자가 검토 후 확정합니다"}
-  else{await wait(500);ta.value=c.pet||`1. 건의 배경\n국가시범도시 실증 과정에서 "${c.t}" 관련 기업민원이 ${c.n}건 접수되었습니다.\n\n2. 현행 문제\n${c.rule}이 실증 상황을 고려하지 않아 건별 판단에 의존하고 있습니다.\n\n3. 건의 내용\n시범도시 실증 구역에 한해 기준을 명확히 하는 규제특례를 건의합니다.\n\n4. 기대 효과\n반복 민원 감소와 실증 기간 단축\n\n※ 근거 법령은 담당자 확인`;n.textContent=c.pet?"데모: 미리 작성된 초안":"데모: 템플릿 초안"}
+묶음: ${c.t} (${c.n}건, 평균 실증 지연 ${c.d}일, 영향: ${c.imp}, 규정: ${c.clr}, 안전 쟁점: ${c.safe})\n원인 규정: ${c.rule}\n세부: ${c.ex.join(", ")}`,{onText:({text})=>{ta.value=text}});ta.value=out.text;n.textContent="담당자가 검토 후 확정합니다"}
+  else{await wait(500);ta.value=c.pet||`1. 건의 배경\n국가시범도시 실증 과정에서 "${c.t}" 관련 기업민원이 ${c.n}건 접수되었고 실증이 평균 ${c.d}일 지연되었습니다.\n\n2. 현행 문제\n${c.rule}이 실증 상황을 고려하지 않아 건별 판단에 의존하고 있습니다.\n\n3. 건의 내용\n시범도시 실증 구역에 한해 기준을 명확히 하는 규제특례를 건의합니다.\n\n4. 기대 효과\n실증 지연 해소와 기준 명확화\n\n※ 근거 법령은 담당자 확인`;n.textContent=c.pet?"데모: 미리 작성된 초안":"데모: 템플릿 초안"}
   c.draft=ta.value;
  }catch(e){n.textContent="작성에 실패했습니다. 다시 시도해 주세요."}finally{b.disabled=false}
 }
 
-function setMode(){const m=$("#mode");m.textContent=ai?"AI 연결됨":"시연 모드";m.classList.toggle("on",!!ai);m.title=ai?"생성형 AI 에이전트가 실시간으로 회의합니다":"예시 3건은 미리 생성된 회의로, 그 밖의 민원은 부서별 업무 규칙으로 시연됩니다"}
+function setMode(){const m=$("#mode");m.textContent=ai?"AI 연결됨":"시연 모드";m.classList.toggle("on",!!ai);m.title=ai?"생성형 AI 에이전트가 실시간으로 회의합니다":"AI가 연결되지 않은 환경입니다. 예시 3건은 미리 작성한 사례로, 그 밖의 민원은 키워드 기반 규칙으로 시연하며 실제 법령 조회는 하지 않습니다"}
 function show(v){$("#v-a").hidden=v!=="a";$("#v-b").hidden=v!=="b";$("#tab-a").setAttribute("aria-selected",v==="a");$("#tab-b").setAttribute("aria-selected",v==="b");if(v==="a")draw()}
 
 const q=$("#q"),cnt=()=>{$("#cnt").textContent=q.value.length+"자"};
